@@ -1,7 +1,10 @@
 :root {
-  --white: white;
-  --black: black;
-  --blue: #007bfd;
-  --lime: #d9f43c;
-  --text: #111;
+  --white: #ffffff;
+  --black: #000000;
+  --blue: #51a2f8;
+  --lime: #dcf343;
+  --gray: #707070;
+  --text: var(--black);
+
+  --card-shadow: 2px 2px 3px 0px #00000040;
 }

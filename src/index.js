@@ -25,32 +25,55 @@ function fetchAndShowEvents() {
 
         if (event.image_url) {
           const image = document.createElement('img')
+          image.classList.add('event-image')
           image.src = event.image_url
           image.alt = event.title
+          image.loading = 'lazy'
 
           card.appendChild(image)
         }
 
+        const status = document.createElement('span')
+        status.classList.add('event-status')
+        status.innerText = event.status_label
+
         const title = document.createElement('h2')
         title.innerText = event.title
 
-        const city = document.createElement('p')
-        city.innerText = event.city
+        const heading = document.createElement('div')
+        heading.classList.add('event-heading')
 
-        const date = document.createElement('p')
-        date.innerText = new Date(event.date).toLocaleString('ru-RU')
+        heading.appendChild(title)
+
+        const date = new Date(event.date).toLocaleString('ru-RU', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        })
+
+        const meta = document.createElement('p')
+        meta.classList.add('event-meta')
+        meta.innerText = `${event.city} · ${date}`
 
         const address = document.createElement('p')
-        address.innerText = event.address
+        address.classList.add('event-address')
+        address.innerText = event.address || ''
 
         const description = document.createElement('p')
+        description.classList.add('event-description')
         description.innerText = event.description
 
-        card.appendChild(title)
-        card.appendChild(city)
-        card.appendChild(date)
-        card.appendChild(address)
+        card.appendChild(heading)
+        card.appendChild(meta)
+
+        if (event.address) {
+          card.appendChild(address)
+        }
+
         card.appendChild(description)
+        card.appendChild(status)
 
         events.appendChild(card)
       })
